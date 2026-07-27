@@ -131,8 +131,8 @@ const AuthModule = {
                 <div class="user-menu">
                     <button class="user-btn" onclick="toggleUserDropdown()">
                         <div class="user-avatar">${user.nombre.charAt(0).toUpperCase()}</div>
-                        <span>${user.nombre.split(' ')[0]}</span>
-                        ${isOwner ? '<span class="badge badge-gold">DUEÑO</span>' : ''}
+                        <span class="user-name-text">${user.nombre.split(' ')[0]}</span>
+                        ${isOwner ? '<span class="badge badge-gold owner-badge">DUEÑO</span>' : ''}
                         <small>▼</small>
                     </button>
                     <div id="user-dropdown-menu" class="user-dropdown">
@@ -155,7 +155,7 @@ const AuthModule = {
         } else {
             container.innerHTML = `
                 <button class="btn btn-outline btn-sm" onclick="AuthModule.openAuthModal('login')">
-                    🔑 Iniciar Sesión
+                    🔑 <span class="btn-login-text">Iniciar Sesión</span>
                 </button>
             `;
         }

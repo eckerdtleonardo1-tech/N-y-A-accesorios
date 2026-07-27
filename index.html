@@ -30,23 +30,31 @@
         </button>
 
         <nav id="main-nav">
-            <a href="#inicio" class="active" onclick="closeMobileNav()">Inicio</a>
-            <a href="#catalogo" onclick="closeMobileNav()">Colección</a>
-            <a href="#beneficios" onclick="closeMobileNav()">Por Qué Elegirnos</a>
-            <a href="#contacto" onclick="closeMobileNav()">Contacto</a>
+            <div class="mobile-nav-header">
+                <span class="logo-text">N&A Accesorios</span>
+                <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+            </div>
+            <a href="#inicio" class="active" onclick="closeMobileNav()">🏠 Inicio</a>
+            <a href="#catalogo" onclick="closeMobileNav()">🛍️ Colección</a>
+            <a href="#beneficios" onclick="closeMobileNav()">✨ Por Qué Elegirnos</a>
+            <a href="#contacto" onclick="closeMobileNav()">💬 Contacto</a>
+            <div class="mobile-nav-divider"></div>
+            <button class="btn btn-gold btn-sm" onclick="closeMobileNav(); CartModule.toggleSidebar();" style="width: 90%;">
+                🛒 Ver Mi Carrito
+            </button>
         </nav>
 
         <div class="nav-actions">
             <!-- Área de Usuario / Sesión (Cargado dinámicamente) -->
             <div id="nav-user-container">
                 <button class="btn btn-outline btn-sm" onclick="AuthModule.openAuthModal('login')">
-                    🔑 Iniciar Sesión
+                    🔑 <span class="btn-login-text">Iniciar Sesión</span>
                 </button>
             </div>
 
             <!-- Botón de Carrito -->
             <button class="btn btn-gold btn-sm" onclick="CartModule.toggleSidebar()" style="position:relative;">
-                🛒 Carrito
+                🛒 <span class="btn-cart-text">Carrito</span>
                 <span id="cart-badge" class="badge badge-gold" style="background:#000; color:var(--color-gold); margin-left:4px;">0</span>
             </button>
         </div>
