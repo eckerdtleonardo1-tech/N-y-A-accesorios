@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N & A Accesorios | Elegancia & Alta Relojería</title>
+    <meta name="description" content="Descubre nuestra selecta colección de relojes clásicos, deportivos y accesorios de lujo. Precisión, diseño y estilo único en N&A Accesorios.">
+    
+    <!-- Fuentes Google: Montserrat & Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos CSS Modulares -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO Y NAVEGACIÓN ==================== -->
+    <header id="header">
+        <a href="#inicio" class="logo">
+            N<span class="logo-badge">&</span>A <span>Accesorios</span>
+        </a>
+
+        <button class="mobile-toggle" id="mobile-toggle" onclick="toggleMobileNav()" aria-label="Abrir menú de navegación">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="main-nav">
+            <a href="#inicio" class="active" onclick="closeMobileNav()">Inicio</a>
+            <a href="#catalogo" onclick="closeMobileNav()">Colección</a>
+            <a href="#beneficios" onclick="closeMobileNav()">Por Qué Elegirnos</a>
+            <a href="#contacto" onclick="closeMobileNav()">Contacto</a>
+        </nav>
+
+        <div class="nav-actions">
+            <!-- Área de Usuario / Sesión (Cargado dinámicamente) -->
+            <div id="nav-user-container">
+                <button class="btn btn-outline btn-sm" onclick="AuthModule.openAuthModal('login')">
+                    🔑 Iniciar Sesión
+                </button>
+            </div>
+
+            <!-- Botón de Carrito -->
+            <button class="btn btn-gold btn-sm" onclick="CartModule.toggleSidebar()" style="position:relative;">
+                🛒 Carrito
+                <span id="cart-badge" class="badge badge-gold" style="background:#000; color:var(--color-gold); margin-left:4px;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO / BANNER PRINCIPAL ==================== -->
+    <section id="inicio" class="hero">
+        <span class="hero-badge">Colección 2026</span>
+        <h1>Diseño Atemporal. Precisión Inigualable.</h1>
+        <p>Relojes y accesorios diseñados para destacar tu estilo personal. Piezas seleccionadas con acabados de alta categoría.</p>
+        <div class="hero-buttons">
+            <a href="#catalogo" class="btn btn-gold">Explorar Colección</a>
+            <button class="btn btn-outline" onclick="AuthModule.openAuthModal('login')">Acceso Clientes</button>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO Y FILTROS ==================== -->
+    <section id="catalogo" class="section">
+        <div class="section-header">
+            <span class="section-subtitle">Exclusividad en cada detalle</span>
+            <h2 class="section-title">Nuestra Colección</h2>
+        </div>
+
+        <!-- Barra de Controles: Búsqueda y Categorías -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="search-input" placeholder="Buscar por reloj, material o categoría...">
+            </div>
+
+            <div class="categories-pills">
+                <button class="category-pill active" data-category="todos">Todos</button>
+                <button class="category-pill" data-category="clásicos">Clásicos</button>
+                <button class="category-pill" data-category="deportivos">Deportivos</button>
+                <button class="category-pill" data-category="correas">Correas</button>
+                <button class="category-pill" data-category="edición limitada">Edición Limitada</button>
+            </div>
+        </div>
+
+        <!-- Rejilla de Productos (Renderizado dinámico) -->
+        <div id="products-grid" class="products-grid">
+            <!-- Generado dinámicamente por js/products.js -->
+        </div>
+    </section>
+
+    <!-- ==================== BENEFICIOS ==================== -->
+    <section id="beneficios" class="section" style="background: rgba(255, 255, 255, 0.015); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+        <div class="section-header">
+            <span class="section-subtitle">Compromiso N&A</span>
+            <h2 class="section-title">¿Por Qué Elegir N&A Accesorios?</h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Garantía de Precisión</h3>
+                <p>Todos nuestros relojes cuentan con mecanismos inspeccionados y garantía de 12 meses.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Envío Asegurado</h3>
+                <p>Despacho directo y seguro a todo el país con número de seguimiento en tiempo real.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Materiales de Lujo</h3>
+                <p>Acero inoxidable 316L, cristal mineral endurecido y cueros genuinos seleccionados.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Atención Personalizada</h3>
+                <p>Asesoramiento directo con nuestros especialistas antes y después de tu compra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORMULARIO DE CONTACTO ==================== -->
+    <section id="contacto" class="section">
+        <div class="section-header">
+            <span class="section-subtitle">Estamos para ayudarte</span>
+            <h2 class="section-title">Contáctanos</h2>
+        </div>
+
+        <div style="max-width: 650px; margin: 0 auto; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 35px;">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" class="form-control" placeholder="Ej. Mateo Rossi" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" class="form-control" placeholder="mateo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje o Consulta</label>
+                    <textarea class="form-control" rows="4" placeholder="¿Tienes alguna duda sobre nuestros modelos o tu pedido?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#inicio" class="logo" style="margin-bottom:15px; display:inline-block;">
+                    N<span class="logo-badge">&</span>A <span>Accesorios</span>
+                </a>
+                <p>Especialistas en relojería y accesorios masculinos y femeninos de diseño exclusivo.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#catalogo">Colección</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atención al Cliente</h4>
+                <p>📧 contacto@nya-accesorios.com</p>
+                <p>📱 WhatsApp: +54 9 11 5555-8888</p>
+                <p>🕒 Lun a Sáb: 9:00 a 20:00 hs</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 N & A Accesorios. Todos los derechos reservados.</p>
+            <p style="font-size:0.8rem; color:var(--color-gold);">Acceso Emprendedor disponible desde el perfil de Usuario</p>
+        </div>
+    </footer>
+
+    <!-- ==================== SIDEBAR CARRITO DE COMPRAS ==================== -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3 style="color:white; font-size:1.1rem;">🛍️ Tu Carrito</h3>
+            <button onclick="CartModule.closeSidebar()" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">✕</button>
+        </div>
+
+        <div id="cart-user-notice" class="cart-user-notice">
+            <!-- Indicador de usuario dinámico -->
+        </div>
+
+        <div id="cart-items-list" class="cart-items">
+            <!-- Renderizado dinámico de items -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Envío</span>
+                <span class="text-gold">¡GRATIS!</span>
+            </div>
+            <div class="cart-total-line">
+                <span>Total:</span>
+                <span id="cart-total-price" style="color:var(--color-gold);">$0.00</span>
+            </div>
+            <button class="btn btn-gold" onclick="CartModule.checkout()" style="width:100%;">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO) ==================== -->
+    <div id="modal-auth" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="AuthModule.closeAuthModal()">✕</button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="register">Crear Cuenta</button>
+            </div>
+
+            <!-- Form Iniciar Sesión -->
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('login-pass', this)" title="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width:100%; margin-top:10px;">Entrar a mi Cuenta</button>
+            </form>
+
+            <!-- Form Registro -->
+            <form id="form-register" style="display:none;">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="reg-nombre" class="form-control" placeholder="Ej. Laura Giménez" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="laura@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-pass" class="form-control" placeholder="Crea una contraseña segura" required>
+                        <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('reg-pass', this)" title="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width:100%; margin-top:10px;">Crear Cuenta Nueva</button>
+            </form>
+
+            <!-- Accesos Rápidos de Demostración -->
+            <div class="demo-login-box">
+                <p>💡 <strong>Accesos de prueba rápida:</strong></p>
+                <div class="demo-btns">
+                    <button class="btn btn-dark btn-sm" onclick="AuthModule.quickLogin('cliente@nya.com', '123')">
+                        👤 Cliente Demo
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="AuthModule.quickLogin('admin@nya.com', 'admin')" style="color:var(--color-gold);">
+                        👑 Dueño / Admin Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE HISTORIAL DE PEDIDOS ==================== -->
+    <div id="modal-orders" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="OrdersModule.closeOrdersModal()">✕</button>
+            <h3 style="color:white; margin-bottom:20px;">📦 Mis Pedidos Realizados</h3>
+            <div id="user-orders-list">
+                <!-- Pedidos del usuario logueado -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL MONITOR DEL EMPRENDEDOR (PANEL DEL DUEÑO) ==================== -->
+    <div id="modal-admin" class="modal-overlay">
+        <div class="modal-content wide">
+            <button class="modal-close" onclick="AdminModule.closeAdminPanel()">✕</button>
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-border); padding-bottom:15px; margin-bottom:25px;">
+                <div>
+                    <span class="badge badge-gold">PANEL DEL DUEÑO</span>
+                    <h2 style="color:white; margin-top:4px;">📊 Monitor de Ventas & Gestión de N&A</h2>
+                </div>
+            </div>
+
+            <!-- Métricas Clave de Negocio -->
+            <div class="admin-metrics">
+                <div class="metric-card">
+                    <h4>Ventas Totales</h4>
+                    <div id="metric-total-sales" class="metric-value">$0.00</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Pedidos Totales</h4>
+                    <div id="metric-total-orders" class="metric-value">0</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Clientes Registrados</h4>
+                    <div id="metric-total-clients" class="metric-value">0</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Ticket Promedio</h4>
+                    <div id="metric-avg-ticket" class="metric-value">$0.00</div>
+                </div>
+            </div>
+
+            <!-- Tabla de Pedidos de Clientes -->
+            <h3 style="color:white; margin-top:30px; margin-bottom:15px;">🛍️ Monitoreo de Pedidos Recibidos</h3>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nº Pedido</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Productos</th>
+                            <th>Total</th>
+                            <th>Estado (Actualizable)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-tbody">
+                        <!-- Cargas de pedidos -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gestión de Inventario / Agregar Producto -->
+            <h3 style="color:white; margin-top:40px; margin-bottom:15px;">➕ Agregar Nuevo Producto al Catálogo</h3>
+            <form id="form-add-product" style="background:var(--color-bg); border:1px solid var(--color-border); padding:20px; border-radius:var(--radius-md);">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px;">
+                    <div class="form-group">
+                        <label>Nombre del Reloj / Accesorio</label>
+                        <input type="text" id="admin-prod-nombre" class="form-control" placeholder="Ej. Chrono Gold Titanium" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="admin-prod-categoria" class="form-control" required>
+                            <option value="clásicos">Clásicos</option>
+                            <option value="deportivos">Deportivos</option>
+                            <option value="correas">Correas</option>
+                            <option value="edición limitada">Edición Limitada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio ($ USD)</label>
+                        <input type="number" step="0.01" id="admin-prod-precio" class="form-control" placeholder="89.99" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Disponible</label>
+                        <input type="number" id="admin-prod-stock" class="form-control" placeholder="10" value="10" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>URL de Imagen del Producto</label>
+                    <input type="url" id="admin-prod-imagen" class="form-control" placeholder="https://images.unsplash.com/photo-..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción Corta</label>
+                    <textarea id="admin-prod-desc" class="form-control" rows="2" placeholder="Especificaciones, material del cuerpo y correa..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gold btn-sm" style="margin-top:10px;">
+                    ✨ Publicar Producto en Tienda
+                </button>
+            </form>
+
+            <!-- Tabla de Inventario de Productos -->
+            <h3 style="color:white; margin-top:35px; margin-bottom:15px;">📦 Inventario Actual de Productos</h3>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-products-tbody">
+                        <!-- Productos del catálogo -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIONES TOAST ==================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==================== SCRIPTS MODULARES JS ==================== -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
