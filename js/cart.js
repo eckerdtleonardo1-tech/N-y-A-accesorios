@@ -38,7 +38,7 @@ const CartModule = {
             this.cart.push({
                 id: product.id,
                 nombre: product.nombre,
-                precio: product.precio,
+                precio: Number(product.precio) || 0,
                 imagen: product.imagen,
                 cantidad: 1
             });
@@ -87,14 +87,18 @@ const CartModule = {
         const container = document.getElementById('cart-items-list');
         const badge = document.getElementById('cart-badge');
         const userNotice = document.getElementById('cart-user-notice');
-        const totalSpan = document.getElementById('cart-total-price');
 
         const currentUser = StorageService.getCurrentUser();
-        const totalItems = this.cart.reduce((sum, i) => sum + i.cantidad, 0);
-        const totalPrice = this.cart.reduce((sum, i) => sum + (i.precio * i.cantidad), 0);
+        const totalItems = this.cart.reduce((sum, i) => sum + (Number(i.cantidad) || 0), 0);
+        const totalPrice = this.cart.reduce((sum, i) => sum + ((Number(i.precio) || 0) * (Number(i.cantidad) || 0)), 0);
 
         if (badge) badge.textContent = totalItems;
-        if (totalSpan) totalSpan.textContent = `$${totalPrice.toFixed(2)}`;
+        
+        // Actualizar todos los span de precio subtotal y total final
+        const formattedPrice = `$${totalPrice.toFixed(2)}`;
+        document.querySelectorAll('.cart-total-val, #cart-subtotal-price, #cart-final-total-price, #cart-total-price').forEach(el => {
+            el.textContent = formattedPrice;
+        });
 
         // Mensaje de usuario activo en el carrito
         if (userNotice) {
