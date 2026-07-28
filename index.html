@@ -6,14 +6,14 @@
     <title>N & A Accesorios | Elegancia & Alta Relojería</title>
     <meta name="description" content="Descubre nuestra selecta colección de relojes clásicos, deportivos y accesorios de lujo. Precisión, diseño y estilo único en N&A Accesorios.">
     
-    <!-- Fuentes Google: Montserrat & Roboto Mono -->
+    <!-- Fuentes Google: Outfit, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Estilos CSS Modulares con control de Caché Móvil -->
-    <link rel="stylesheet" href="css/styles.css?v=2.1">
-    <link rel="stylesheet" href="css/components.css?v=2.1">
+    <link rel="stylesheet" href="css/styles.css?v=2.4">
+    <link rel="stylesheet" href="css/components.css?v=2.4">
 </head>
 <body>
 
@@ -38,13 +38,12 @@
             <a href="#catalogo" onclick="closeMobileNav()">🛍️ Colección</a>
             <a href="#beneficios" onclick="closeMobileNav()">✨ Por Qué Elegirnos</a>
             <a href="#contacto" onclick="closeMobileNav()">💬 Contacto</a>
-            <div class="mobile-nav-divider"></div>
-            <button class="btn btn-gold btn-sm" onclick="closeMobileNav(); CartModule.toggleSidebar();" style="width: 90%;">
-                🛒 Ver Mi Carrito
-            </button>
         </nav>
 
         <div class="nav-actions">
+            <!-- Botón Cambio de Tema Claro / Oscuro -->
+            <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="ThemeModule.toggleTheme()" title="Cambiar Tema">☀️</button>
+
             <!-- Área de Usuario / Sesión (Cargado dinámicamente) -->
             <div id="nav-user-container">
                 <button class="btn btn-outline btn-sm" onclick="AuthModule.openAuthModal('login')">
@@ -55,7 +54,7 @@
             <!-- Botón de Carrito -->
             <button class="btn btn-gold btn-sm" onclick="CartModule.toggleSidebar()" style="position:relative;">
                 🛒 <span class="btn-cart-text">Carrito</span>
-                <span id="cart-badge" class="badge badge-gold" style="background:#000; color:var(--color-gold); margin-left:4px;">0</span>
+                <span id="cart-badge" class="badge badge-gold" style="background:rgba(0,0,0,0.3); color:#ffffff; margin-left:4px;">0</span>
             </button>
         </div>
     </header>
@@ -415,14 +414,15 @@
     <div id="toast-container" class="toast-container"></div>
 
     <!-- ==================== SCRIPTS MODULARES JS ==================== -->
-    <script src="js/data.js?v=2.1"></script>
-    <script src="js/storage.js?v=2.1"></script>
-    <script src="js/auth.js?v=2.1"></script>
-    <script src="js/products.js?v=2.1"></script>
-    <script src="js/cart.js?v=2.1"></script>
-    <script src="js/orders.js?v=2.1"></script>
-    <script src="js/admin.js?v=2.1"></script>
-    <script src="js/app.js?v=2.1"></script>
+    <script src="js/theme.js?v=2.4"></script>
+    <script src="js/data.js?v=2.4"></script>
+    <script src="js/storage.js?v=2.4"></script>
+    <script src="js/auth.js?v=2.4"></script>
+    <script src="js/products.js?v=2.4"></script>
+    <script src="js/cart.js?v=2.4"></script>
+    <script src="js/orders.js?v=2.4"></script>
+    <script src="js/admin.js?v=2.4"></script>
+    <script src="js/app.js?v=2.4"></script>
 
 </body>
 </html>
