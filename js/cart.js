@@ -1,5 +1,5 @@
 /* ==========================================================================
-   N & A ACCESORIOS - GESTIÓN DEL CARRITO POR USUARIO Y CHECKOUT
+   N & A ACCESORIOS - GESTIÓN DEL CARRITO POR USUARIO Y CHECKOUT INTERACTIVO
    ========================================================================== */
 
 const CartModule = {
@@ -140,6 +140,7 @@ const CartModule = {
         `).join('');
     },
 
+    // Iniciar flujo de compra
     checkout() {
         if (this.cart.length === 0) {
             showToast('El carrito está vacío. Agrega productos antes de comprar.', 'error');
@@ -148,7 +149,7 @@ const CartModule = {
 
         const currentUser = StorageService.getCurrentUser();
         
-        // Si no está autenticado, solicitar iniciar sesión
+        // Requerir autenticación
         if (!currentUser) {
             showToast('Por favor, inicia sesión para completar tu pedido.', 'info');
             this.closeSidebar();
@@ -156,29 +157,101 @@ const CartModule = {
             return;
         }
 
-        // Crear registro de pedido
+        // Abrir modal de Checkout
+        this.closeSidebar();
+        this.openCheckoutModal();
+    },
+
+    openCheckoutModal() {
+        const modal = document.getElementById('modal-checkout');
+        if (!modal) return;
+
         const totalPrice = this.cart.reduce((sum, i) => sum + (i.precio * i.cantidad), 0);
+        document.getElementById('checkout-total-val').textContent = `$${totalPrice.toFixed(2)}`;
+        modal.classList.add('active');
+    },
+
+    closeCheckoutModal() {
+        const modal = document.getElementById('modal-checkout');
+        if (modal) modal.classList.remove('active');
+    },
+
+    // Procesar pedido final según el método elegido (WhatsApp, Mercado Pago o Transferencia)
+    processOrder(method) {
+        const currentUser = StorageService.getCurrentUser();
+        const direccion = document.getElementById('checkout-direccion').value;
+        const notas = document.getElementById('checkout-notas').value;
+
+        if (!direccion) {
+            showToast('Por favor, ingresa tu dirección de entrega.', 'error');
+            return;
+        }
+
+        const totalPrice = this.cart.reduce((sum, i) => sum + (i.precio * i.cantidad), 0);
+        const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+
         const newOrder = {
-            id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+            id: orderId,
             clienteId: currentUser.id,
             clienteNombre: currentUser.nombre,
             clienteEmail: currentUser.email,
+            direccion,
+            notas,
+            metodoPago: method,
             fecha: new Date().toISOString().split('T')[0],
             items: [...this.cart],
             total: totalPrice,
             estado: 'Pendiente'
         };
 
+        // Guardar pedido en Storage
         StorageService.addOrder(newOrder);
-        
-        // Limpiar carrito del usuario
+
+        // Generar enlace de WhatsApp
+        const waLink = this.generateWhatsAppLink(newOrder);
+
+        // Vaciar carrito
         this.cart = [];
         this.saveCart();
-        this.closeSidebar();
+        this.closeCheckoutModal();
 
-        showToast(`¡Gracias ${currentUser.nombre}! Tu pedido ${newOrder.id} se ha registrado con éxito.`, 'success');
-        
-        // Abrir historial de pedidos para confirmación
+        if (method === 'whatsapp') {
+            showToast('Redirigiendo a WhatsApp para confirmar tu pedido...', 'success');
+            setTimeout(() => window.open(waLink, '_blank'), 800);
+        } else if (method === 'lemoncash') {
+            showToast(`¡Pedido #${orderId} creado! Redirigiendo a WhatsApp con datos de Lemon Cash (${CONFIG.LEMON_TAG})...`, 'success');
+            setTimeout(() => window.open(waLink, '_blank'), 800);
+        } else {
+            showToast(`¡Pedido #${orderId} registrado! Te enviaremos los datos de transferencia.`, 'success');
+        }
+
+        // Abrir historial de pedidos
         OrdersModule.openOrdersModal();
+    },
+
+    generateWhatsAppLink(order) {
+        const itemsText = order.items.map(i => `• ${i.nombre} (x${i.cantidad}) - $${(i.precio * i.cantidad).toFixed(2)}`).join('\n');
+        
+        let pagoInfo = '';
+        if (order.metodoPago === 'lemoncash') {
+            pagoInfo = `🍋 *PAGO VÍA LEMON CASH*\n• $LemonTag: ${CONFIG.LEMON_TAG}\n• Alias: ${CONFIG.LEMON_ALIAS}\n`;
+        }
+
+        const text = `🛒 *NUEVO PEDIDO EN ${CONFIG.STORE_NAME.toUpperCase()}*\n` +
+                     `-----------------------------------\n` +
+                     `📌 *Pedido ID:* #${order.id}\n` +
+                     `👤 *Cliente:* ${order.clienteNombre}\n` +
+                     `📧 *Email:* ${order.clienteEmail}\n` +
+                     `📍 *Dirección:* ${order.direccion}\n` +
+                     (order.notas ? `📝 *Notas:* ${order.notas}\n` : '') +
+                     pagoInfo +
+                     `-----------------------------------\n` +
+                     `📦 *PRODUCTOS:* \n${itemsText}\n` +
+                     `-----------------------------------\n` +
+                     `💰 *TOTAL A PAGAR:* $${order.total.toFixed(2)}\n\n` +
+                     `¡Hola! Quisiera realizar el pago y confirmar este pedido.`;
+
+        const encodedText = encodeURIComponent(text);
+        return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodedText}`;
     }
 };

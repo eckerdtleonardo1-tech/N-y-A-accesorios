@@ -141,8 +141,31 @@ const AdminModule = {
         ProductsModule.renderCatalog();
         this.renderProductsTable();
 
-        // Reset form
+        // Reset form y vista previa
         document.getElementById('form-add-product').reset();
+        const previewContainer = document.getElementById('admin-prod-img-preview');
+        if (previewContainer) previewContainer.style.display = 'none';
+
         showToast(`Producto "${nombre}" agregado con éxito al catálogo.`, 'success');
+    },
+
+    handleImageUpload(inputElement) {
+        const file = inputElement.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imgUrl = e.target.result;
+                document.getElementById('admin-prod-imagen').value = imgUrl;
+                
+                const previewSrc = document.getElementById('admin-preview-src');
+                const previewContainer = document.getElementById('admin-prod-img-preview');
+                if (previewSrc && previewContainer) {
+                    previewSrc.src = imgUrl;
+                    previewContainer.style.display = 'block';
+                }
+                showToast('¡Foto cargada desde tu dispositivo!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
     }
 };

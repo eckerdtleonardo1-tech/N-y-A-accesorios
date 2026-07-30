@@ -8,13 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
     ProductsModule.init();
     CartModule.init();
 
-    // Listener para el Formulario de Contacto
+    // Listener para el Formulario de Contacto (Envío directo a WhatsApp)
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            showToast('¡Gracias por escribirnos! Te responderemos muy pronto.', 'success');
-            contactForm.reset();
+            
+            const nombre = document.getElementById('contact-nombre').value;
+            const email = document.getElementById('contact-email').value;
+            const mensaje = document.getElementById('contact-mensaje').value;
+
+            const text = `💬 *NUEVA CONSULTA DE CONTACTO - ${CONFIG.STORE_NAME.toUpperCase()}*\n` +
+                         `-----------------------------------\n` +
+                         `👤 *Nombre:* ${nombre}\n` +
+                         `📧 *Email:* ${email}\n` +
+                         `-----------------------------------\n` +
+                         `📝 *Consulta:* ${mensaje}\n\n` +
+                         `¡Hola! Quisiera ponerme en contacto con ustedes.`;
+
+            const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+            
+            showToast('Redirigiendo consulta a nuestro WhatsApp...', 'success');
+            setTimeout(() => {
+                window.open(waLink, '_blank');
+                contactForm.reset();
+            }, 800);
         });
     }
 

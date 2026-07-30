@@ -141,17 +141,19 @@
             <form id="contact-form">
                 <div class="form-group">
                     <label>Nombre Completo</label>
-                    <input type="text" class="form-control" placeholder="Ej. Mateo Rossi" required>
+                    <input type="text" id="contact-nombre" class="form-control" placeholder="Ej. Mateo Rossi" required>
                 </div>
                 <div class="form-group">
                     <label>Correo Electrónico</label>
-                    <input type="email" class="form-control" placeholder="mateo@ejemplo.com" required>
+                    <input type="email" id="contact-email" class="form-control" placeholder="mateo@ejemplo.com" required>
                 </div>
                 <div class="form-group">
                     <label>Mensaje o Consulta</label>
-                    <textarea class="form-control" rows="4" placeholder="¿Tienes alguna duda sobre nuestros modelos o tu pedido?" required></textarea>
+                    <textarea id="contact-mensaje" class="form-control" rows="4" placeholder="¿Tienes alguna duda sobre nuestros modelos o tu pedido?" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-gold" style="width: 100%;">Enviar Consulta</button>
+                <button type="submit" class="btn btn-accent" style="width: 100%; background:linear-gradient(135deg, #25d366 0%, #128c7e 100%);">
+                    💬 Enviar Consulta a nuestro WhatsApp
+                </button>
             </form>
         </div>
     </section>
@@ -374,8 +376,18 @@
                 </div>
 
                 <div class="form-group">
-                    <label>URL de Imagen del Producto</label>
-                    <input type="url" id="admin-prod-imagen" class="form-control" placeholder="https://images.unsplash.com/photo-..." required>
+                    <label>Imagen del Producto (URL o Subir foto desde tu dispositivo)</label>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="admin-prod-imagen" class="form-control" placeholder="https://... o sube una foto ➔" style="flex:1; min-width:200px;" required>
+                        <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer; background:var(--color-bg-elevated); white-space:nowrap;">
+                            📷 Subir Foto
+                            <input type="file" accept="image/*" style="display:none;" onchange="AdminModule.handleImageUpload(this)">
+                        </label>
+                    </div>
+                    <div id="admin-prod-img-preview" style="margin-top:10px; display:none;">
+                        <span style="font-size:0.75rem; color:var(--color-text-muted); display:block; margin-bottom:4px;">Vista previa de la imagen:</span>
+                        <img id="admin-preview-src" src="" style="max-height:90px; border-radius:8px; border:1px solid var(--color-border-glow); object-fit:cover;">
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -410,19 +422,55 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL DE CHECKOUT Y METODOS DE PAGO ==================== -->
+    <div id="modal-checkout" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="CartModule.closeCheckoutModal()">✕</button>
+            <h3 style="color:var(--color-text-main); margin-bottom:6px;">💳 Finalizar Compra</h3>
+            <p style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:20px;">
+                Total a Pagar: <strong id="checkout-total-val" class="text-gold" style="font-family:var(--font-mono); font-size:1.2rem;">$0.00</strong>
+            </p>
+
+            <div class="form-group">
+                <label>📍 Dirección de Entrega / Envío</label>
+                <input type="text" id="checkout-direccion" class="form-control" placeholder="Ej. Calle Av. Corrientes 1234, CABA" required>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Notas o Indicaciones Específicas (Opcional)</label>
+                <input type="text" id="checkout-notas" class="form-control" placeholder="Ej. Timbre 4B / Entregar por la tarde">
+            </div>
+
+            <h4 style="color:var(--color-text-main); margin-top:20px; margin-bottom:12px; font-size:0.95rem;">Selecciona tu Método de Pago:</h4>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <button class="btn btn-gold" onclick="CartModule.processOrder('lemoncash')" style="background:linear-gradient(135deg, #84cc16 0%, #15803d 100%); color:#ffffff; width:100%;">
+                    🍋 Pagar con Lemon Cash ($LemonTag / CVU)
+                </button>
+                <button class="btn btn-accent" onclick="CartModule.processOrder('whatsapp')" style="background:linear-gradient(135deg, #25d366 0%, #128c7e 100%); width:100%;">
+                    💬 Confirmar Pedido por WhatsApp
+                </button>
+                <button class="btn btn-dark" onclick="CartModule.processOrder('transferencia')" style="width:100%;">
+                    🏦 Transferencia Bancaria / CVU
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== NOTIFICACIONES TOAST ==================== -->
     <div id="toast-container" class="toast-container"></div>
 
     <!-- ==================== SCRIPTS MODULARES JS ==================== -->
-    <script src="js/theme.js?v=2.4"></script>
-    <script src="js/data.js?v=2.4"></script>
-    <script src="js/storage.js?v=2.4"></script>
-    <script src="js/auth.js?v=2.4"></script>
-    <script src="js/products.js?v=2.4"></script>
-    <script src="js/cart.js?v=2.4"></script>
-    <script src="js/orders.js?v=2.4"></script>
-    <script src="js/admin.js?v=2.4"></script>
-    <script src="js/app.js?v=2.4"></script>
+    <script src="js/config.js?v=3.5"></script>
+    <script src="js/theme.js?v=3.5"></script>
+    <script src="js/data.js?v=3.5"></script>
+    <script src="js/storage.js?v=3.5"></script>
+    <script src="js/auth.js?v=3.5"></script>
+    <script src="js/products.js?v=3.5"></script>
+    <script src="js/cart.js?v=3.5"></script>
+    <script src="js/orders.js?v=3.5"></script>
+    <script src="js/admin.js?v=3.5"></script>
+    <script src="js/app.js?v=3.5"></script>
 
 </body>
 </html>
